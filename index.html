@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invoice Management Dashboard</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <!-- HEADER -->
+      <header class="header">
+        <div class="header-left">
+          <h1 class="header-title">Invoice Dashboard</h1>
+        </div>
+        <div class="header-center">
+          <div class="search-bar">
+            <input
+              type="text"
+              placeholder="Search invoices..."
+              class="search-input"
+            />
+            <span class="search-icon">🔍</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="notification-bell">
+            <span class="bell-icon">🔔</span>
+            <span class="notification-badge">3</span>
+          </div>
+          <div class="user-profile">
+            <div class="avatar">EE</div>
+            <span class="user-name">Evanson Evanson</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT WRAPPER -->
+      <div class="main-wrapper">
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="sidebar">
+          <nav class="nav-menu">
+            <ul class="nav-list">
+              <li class="nav-item active">
+                <a href="#" class="nav-link">📊 Dashboard</a>
+              </li>
+              <li class="nav-item">
+                <a href="#" class="nav-link">📄 Invoices</a>
+              </li>
+              <li class="nav-item">
+                <a href="#" class="nav-link">👥 Clients</a>
+              </li>
+              <li class="nav-item">
+                <a href="#" class="nav-link">💳 Payments</a>
+              </li>
+              <li class="nav-item">
+                <a href="#" class="nav-link">📈 Reports</a>
+              </li>
+              <li class="nav-item">
+                <a href="#" class="nav-link">⚙️ Settings</a>
+              </li>
+              <li class="nav-item logout">
+                <a href="#" class="nav-link">🚪 Logout</a>
+              </li>
+            </ul>
+          </nav>
+        </aside>
+
+        <!-- CONTENT AREA -->
+        <div class="content-area">
+          <!-- FILTERS SIDEBAR -->
+          <aside class="filters-sidebar">
+            <div class="filters-card">
+              <h3 class="filters-title">Filters</h3>
+
+              <!-- Status Filter -->
+              <div class="filter-group">
+                <label class="filter-label">Status</label>
+                <div class="filter-options">
+                  <div class="filter-option">
+                    <input type="radio" id="status-all" name="status" checked />
+                    <label for="status-all">All</label>
+                  </div>
+                  <div class="filter-option">
+                    <input type="radio" id="status-paid" name="status" />
+                    <label for="status-paid">Paid</label>
+                  </div>
+                  <div class="filter-option">
+                    <input type="radio" id="status-pending" name="status" />
+                    <label for="status-pending">Pending</label>
+                  </div>
+                  <div class="filter-option">
+                    <input type="radio" id="status-overdue" name="status" />
+                    <label for="status-overdue">Overdue</label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Date Range Filter -->
+              <div class="filter-group">
+                <label class="filter-label">Date Range</label>
+                <div class="date-inputs">
+                  <input type="date" class="date-input" placeholder="From" />
+                  <input type="date" class="date-input" placeholder="To" />
+                </div>
+              </div>
+
+              <!-- Amount Range Filter -->
+              <div class="filter-group">
+                <label class="filter-label">Amount Range</label>
+                <div class="amount-inputs">
+                  <input
+                    type="number"
+                    class="amount-input"
+                    placeholder="Min"
+                    min="0"
+                  />
+                  <span class="amount-separator">-</span>
+                  <input
+                    type="number"
+                    class="amount-input"
+                    placeholder="Max"
+                    min="0"
+                  />
+                </div>
+              </div>
+
+              <!-- Client Filter -->
+              <div class="filter-group">
+                <label class="filter-label">Client</label>
+                <select class="client-select">
+                  <option>All Clients</option>
+                  <option>Acme Corporation</option>
+                  <option>TechStart Inc</option>
+                  <option>Global Solutions Ltd</option>
+                  <option>Digital Dynamics</option>
+                </select>
+              </div>
+
+              <!-- Reset Button -->
+              <button class="filter-reset">Reset Filters</button>
+            </div>
+          </aside>
+
+          <!-- INVOICE LIST & DETAIL WRAPPER -->
+          <div class="invoice-wrapper">
+            <!-- INVOICE LIST -->
+            <section class="invoice-list-section">
+              <div class="section-header">
+                <h2 class="section-title">Recent Invoices</h2>
+                <button class="btn btn-primary">+ New Invoice</button>
+              </div>
+
+              <div class="table-wrapper">
+                <table class="invoice-table">
+                  <thead>
+                    <tr>
+                      <th class="col-id">Invoice ID</th>
+                      <th class="col-client">Client Name</th>
+                      <th class="col-date">Issue Date</th>
+                      <th class="col-due">Due Date</th>
+                      <th class="col-amount">Amount</th>
+                      <th class="col-status">Status</th>
+                      <th class="col-actions">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="col-id">INV-001</td>
+                      <td class="col-client">Acme Corporation</td>
+                      <td class="col-date">Nov 10, 2025</td>
+                      <td class="col-due">Nov 25, 2025</td>
+                      <td class="col-amount">$2,500.00</td>
+                      <td class="col-status">
+                        <span class="status-badge status-paid">Paid</span>
+                      </td>
+                      <td class="col-actions">
+                        <button class="action-btn">⋯</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="col-id">INV-002</td>
+                      <td class="col-client">TechStart Inc</td>
+                      <td class="col-date">Nov 8, 2025</td>
+                      <td class="col-due">Nov 23, 2025</td>
+                      <td class="col-amount">$1,850.00</td>
+                      <td class="col-status">
+                        <span class="status-badge status-pending">Pending</span>
+                      </td>
+                      <td class="col-actions">
+                        <button class="action-btn">⋯</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="col-id">INV-003</td>
+                      <td class="col-client">Global Solutions Ltd</td>
+                      <td class="col-date">Oct 30, 2025</td>
+                      <td class="col-due">Nov 15, 2025</td>
+                      <td class="col-amount">$5,200.00</td>
+                      <td class="col-status">
+                        <span class="status-badge status-overdue">Overdue</span>
+                      </td>
+                      <td class="col-actions">
+                        <button class="action-btn">⋯</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="col-id">INV-004</td>
+                      <td class="col-client">Digital Dynamics</td>
+                      <td class="col-date">Nov 5, 2025</td>
+                      <td class="col-due">Nov 20, 2025</td>
+                      <td class="col-amount">$3,750.00</td>
+                      <td class="col-status">
+                        <span class="status-badge status-pending">Pending</span>
+                      </td>
+                      <td class="col-actions">
+                        <button class="action-btn">⋯</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="col-id">INV-005</td>
+                      <td class="col-client">Acme Corporation</td>
+                      <td class="col-date">Nov 1, 2025</td>
+                      <td class="col-due">Nov 16, 2025</td>
+                      <td class="col-amount">$1,200.00</td>
+                      <td class="col-status">
+                        <span class="status-badge status-paid">Paid</span>
+                      </td>
+                      <td class="col-actions">
+                        <button class="action-btn">⋯</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="col-id">INV-006</td>
+                      <td class="col-client">TechStart Inc</td>
+                      <td class="col-date">Oct 28, 2025</td>
+                      <td class="col-due">Nov 12, 2025</td>
+                      <td class="col-amount">$4,100.00</td>
+                      <td class="col-status">
+                        <span class="status-badge status-overdue">Overdue</span>
+                      </td>
+                      <td class="col-actions">
+                        <button class="action-btn">⋯</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- INVOICE DETAIL PREVIEW -->
+            <section class="invoice-detail-section">
+              <div class="detail-card">
+                <div class="detail-header">
+                  <h2 class="detail-title">Invoice Details</h2>
+                  <span class="detail-close">×</span>
+                </div>
+
+                <div class="detail-content">
+                  <!-- Invoice Header Info -->
+                  <div class="detail-section">
+                    <div class="detail-row">
+                      <div class="detail-label">Invoice Number</div>
+                      <div class="detail-value">INV-001</div>
+                    </div>
+                    <div class="detail-row">
+                      <div class="detail-label">Status</div>
+                      <div class="detail-value">
+                        <span class="status-badge status-paid">Paid</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Client Details -->
+                  <div class="detail-section">
+                    <h3 class="detail-section-title">Client Information</h3>
+                    <div class="detail-row">
+                      <div class="detail-label">Client Name</div>
+                      <div class="detail-value">Acme Corporation</div>
+                    </div>
+                    <div class="detail-row">
+                      <div class="detail-label">Email</div>
+                      <div class="detail-value">contact@acme.com</div>
+                    </div>
+                    <div class="detail-row">
+                      <div class="detail-label">Address</div>
+                      <div class="detail-value">
+                        123 Business St, Tech City, TC 12345
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Dates -->
+                  <div class="detail-section">
+                    <h3 class="detail-section-title">Dates</h3>
+                    <div class="detail-row">
+                      <div class="detail-label">Issue Date</div>
+                      <div class="detail-value">November 10, 2025</div>
+                    </div>
+                    <div class="detail-row">
+                      <div class="detail-label">Due Date</div>
+                      <div class="detail-value">November 25, 2025</div>
+                    </div>
+                  </div>
+
+                  <!-- Items Table -->
+                  <div class="detail-section">
+                    <h3 class="detail-section-title">Itemized Billing</h3>
+                    <div class="table-wrapper">
+                      <table class="items-table">
+                        <thead>
+                          <tr>
+                            <th class="items-col-desc">Description</th>
+                            <th class="items-col-qty">Qty</th>
+                            <th class="items-col-rate">Rate</th>
+                            <th class="items-col-amount">Amount</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td class="items-col-desc">
+                              Web Development Services
+                            </td>
+                            <td class="items-col-qty">40</td>
+                            <td class="items-col-rate">$50.00</td>
+                            <td class="items-col-amount">$2,000.00</td>
+                          </tr>
+                          <tr>
+                            <td class="items-col-desc">UI/UX Design</td>
+                            <td class="items-col-qty">10</td>
+                            <td class="items-col-rate">$50.00</td>
+                            <td class="items-col-amount">$500.00</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  <!-- Totals -->
+                  <div class="detail-section totals-section">
+                    <div class="total-row">
+                      <div class="total-label">Subtotal</div>
+                      <div class="total-value">$2,500.00</div>
+                    </div>
+                    <div class="total-row">
+                      <div class="total-label">Tax (0%)</div>
+                      <div class="total-value">$0.00</div>
+                    </div>
+                    <div class="total-row grand-total">
+                      <div class="total-label">Total</div>
+                      <div class="total-value">$2,500.00</div>
+                    </div>
+                  </div>
+
+                  <!-- Notes -->
+                  <div class="detail-section">
+                    <h3 class="detail-section-title">Notes</h3>
+                    <p class="detail-notes">
+                      Payment received on November 15, 2025. Thank you for your
+                      business!
+                    </p>
+                  </div>
+
+                  <!-- Actions -->
+                  <div class="detail-actions">
+                    <button class="btn btn-secondary">Download PDF</button>
+                    <button class="btn btn-primary">Send Email</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
